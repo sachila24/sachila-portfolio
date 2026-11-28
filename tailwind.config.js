@@ -1,53 +1,43 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        surface: {
-          DEFAULT: '#0a0f1a',
-          elevated: '#111827',
-          card: 'rgba(17, 24, 39, 0.65)',
-        },
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        card: 'rgb(var(--card) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        orange: '#f05a28',
+        yellow: '#ffd23f',
+        mint: '#9fdcb9',
+        sky: '#9cc8ff',
+        pink: '#ffb3c7',
+        night: '#141414',
+        cream: '#f4efe6',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-      },
-      backgroundImage: {
-        'grid-fine':
-          'linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px)',
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-      },
-      animation: {
-        blob: 'blob 12s ease-in-out infinite',
-        'blob-slow': 'blob 18s ease-in-out infinite',
-        float: 'float 5s ease-in-out infinite',
-        orbit: 'orbit 20s linear infinite',
-        shimmer: 'shimmer 2.5s linear infinite',
-      },
-      keyframes: {
-        blob: {
-          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
-          '33%': { transform: 'translate(28px, -42px) scale(1.06)' },
-          '66%': { transform: 'translate(-22px, 24px) scale(0.94)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-14px)' },
-        },
-        orbit: {
-          '0%': { transform: 'rotate(0deg)' },
-          '100%': { transform: 'rotate(360deg)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '200% 0' },
-          '100%': { backgroundPosition: '-200% 0' },
-        },
+        sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        hand: ['Caveat', 'cursive'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px -8px rgba(56, 189, 248, 0.45)',
-        'glow-purple': '0 0 36px -6px rgba(168, 85, 247, 0.5)',
+        'hard-sm': '2px 2px 0 0 rgb(var(--ink))',
+        hard: '4px 4px 0 0 rgb(var(--ink))',
+        'hard-lg': '8px 8px 0 0 rgb(var(--ink))',
+        night: '3px 3px 0 0 #141414',
+      },
+      animation: {
+        marquee: 'marquee 35s linear infinite',
+        'marquee-reverse': 'marquee 35s linear infinite reverse',
+        'spin-slow': 'spin 20s linear infinite',
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
       },
     },
   },

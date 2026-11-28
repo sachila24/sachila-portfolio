@@ -1,101 +1,56 @@
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
 
 const links = [
-  { label: 'Home', href: '#home' },
+  { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ]
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
+  const toggle = () => {
+    const next = !dark
+    document.documentElement.classList.toggle('dark', next)
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light')
+    } catch {}
+    setDark(next)
+  }
 
   return (
-    <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'border-b border-white/10 bg-surface/75 backdrop-blur-xl' : 'bg-transparent'
-      }`}
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink transition-transform hover:rotate-12"
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <a
-          href="#home"
-          className="font-mono text-sm font-semibold tracking-tight text-white transition hover:text-cyan-300"
-          onClick={() => setOpen(false)}
-        >
-          <span className="text-gradient">Sachila</span>
-          <span className="text-slate-400">.dev</span>
+      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </button>
+  )
+}
+
+export default function Navbar() {
+  return (
+    <header className="wrap sticky top-4 z-50 mt-4">
+      <nav className="flex items-center justify-between rounded-full border-2 border-ink bg-card py-1.5 pl-5 pr-2 shadow-hard">
+        <a href="#top" className="font-hand text-3xl font-bold leading-none">
+          sachila<span className="text-orange">.</span>
         </a>
-
-        <ul className="hidden items-center gap-1 md:flex">
+        <div className="flex items-center gap-0.5 sm:gap-1">
           {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-cyan-300"
-              >
-                {l.label}
-              </a>
-            </li>
+            <a
+              key={l.href}
+              href={l.href}
+              className="rounded-full px-2.5 py-1.5 text-sm font-semibold transition-colors hover:bg-yellow hover:text-night sm:px-4 sm:text-base"
+            >
+              {l.label}
+            </a>
           ))}
-        </ul>
-
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2.5 text-slate-200 transition hover:border-cyan-500/40 hover:text-white md:hidden"
-          aria-expanded={open}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <ThemeToggle />
+        </div>
       </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="border-b border-white/10 bg-surface/95 backdrop-blur-xl md:hidden"
-          >
-            <ul className="flex flex-col gap-1 px-4 pb-5 pt-0">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="block rounded-xl px-4 py-3 text-base font-medium text-slate-200 transition hover:bg-white/5 hover:text-cyan-300"
-                    onClick={() => setOpen(false)}
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   )
 }
